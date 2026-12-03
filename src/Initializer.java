@@ -18,6 +18,8 @@ public class Initializer {
         ownerElem.addChild("Edit member details", new SwimmerEditing(fileHandler));
         //add owner children here
         UIElement treasurerElem = new UIElement("Treasurer", consoleRoot);
+        treasurerElem.addChild("Show expected revenue",
+                new TreasurerShowRevenue());
         //add treasurer children here
         UIElement coachElem = new UIElement("Coach", consoleRoot);
         //add coach children here
