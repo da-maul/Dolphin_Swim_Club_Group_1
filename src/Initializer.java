@@ -27,7 +27,7 @@ public class Initializer {
         UIElement coachElem = new UIElement("Coach", consoleRoot);
         //add coach children here
         UIElement memberElem = new UIElement("Member", consoleRoot);
-
+        memberElem.addChild("Show my debt and fee", new MemberShowDebtAndFee());
         console.run();
     }
 }
