@@ -6,12 +6,14 @@ public class Club {
     private ArrayList<Swimmer> swimmers;
     private ArrayList<Coach> coaches;
     private ArrayList<SwimResult> swimResults;
+    private ArrayList<MembershipFee> customMembershipFees;
     private int nextSwimmerId;
 
     public Club() {
         swimmers = new ArrayList<>();
         coaches = new ArrayList<>();
         swimResults = new ArrayList<>();
+        customMembershipFees = new ArrayList<>();
         //TODO have Club read data from CSV files when initializing the program
         nextSwimmerId = 1001;
     }
@@ -33,6 +35,7 @@ public class Club {
     public ArrayList<Swimmer> getSwimmers() { return new ArrayList<>(swimmers);}
     public ArrayList<Coach> getCoaches() {return coaches;}
     public ArrayList<SwimResult> getSwimResults() {return swimResults;}
+    public ArrayList<MembershipFee> getCustomMembershipFees() {return customMembershipFees;}
 
     public Swimmer findSwimmerById(int swimmerId) {
         for (Swimmer swimmer : swimmers) {
@@ -41,6 +44,28 @@ public class Club {
             }
         }
         return null;
+    }
+    public MembershipFee findMembershipFeeById(int swimmerId) {
+        for (MembershipFee fee : customMembershipFees) {
+            if (fee.getSwimmerId() == swimmerId) {
+                return fee;
+            }
+        }
+        return null;
+    }
+    public void updateMembershipFee(int swimmerId, double customFee) {
+        MembershipFee fee = findMembershipFeeById(swimmerId);
+
+        if (fee == null) {
+            customMembershipFees.add(
+                    new MembershipFee(swimmerId, customFee)
+            );
+        } else {
+            fee.setCustomFee(customFee);
+        }
+    }
+    public void loadMembershipFees(ArrayList<MembershipFee> fees) {
+        this.customMembershipFees = new ArrayList<>(fees);
     }
 }
 //wario & Wa
