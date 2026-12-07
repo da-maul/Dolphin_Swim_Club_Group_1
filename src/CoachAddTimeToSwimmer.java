@@ -37,6 +37,7 @@ public class CoachAddTimeToSwimmer implements Actable{
                 if (!name.isEmpty()) {
                     eventToAdd = new Event(name);
                     dateToAdd = readDate();
+                    break;
                 }
                 else {IO.println("Event name cannot be empty.");}
 
