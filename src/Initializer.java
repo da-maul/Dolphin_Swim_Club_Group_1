@@ -50,12 +50,10 @@ public class Initializer {
         //add coach children here ^
         UIElement memberElem = new UIElement("Member", consoleRoot);
         memberElem.addChild("Show my debt and fee", new MemberShowDebtAndFee());
-
-
-        memberElem.addChild("Edit my details", new SwimmerEditing(fileHandler));
-        //add swimmer children here ^
         memberElem.addChild("Show my swim results", new MemberShowSwimResults());
         memberElem.addChild("Show my best times", new MemberShowBestTimes());
+        memberElem.addChild("Edit my details", new SwimmerEditing(fileHandler));
+        //add swimmer children here ^
         console.run();
     }
 }
