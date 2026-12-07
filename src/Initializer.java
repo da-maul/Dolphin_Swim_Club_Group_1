@@ -10,6 +10,8 @@ public class Initializer {
         SwimmerCsvFileHandler fileHandler = new SwimmerCsvFileHandler();
         ArrayList<Swimmer> swimmers = fileHandler.loadSwimmers();
         clubDolphin.loadSwimmers(swimmers);
+        MembershipFeeCsvFileHandler membershipFeeFileHandler = new MembershipFeeCsvFileHandler();
+        clubDolphin.loadMembershipFees(membershipFeeFileHandler.loadMembershipFees());
         UIElement consoleRoot = new UIElement("Root");
         ConsoleUI console = new ConsoleUI(clubDolphin, consoleRoot);
         UIElement ownerElem = new UIElement("Owner", consoleRoot);
@@ -18,11 +20,14 @@ public class Initializer {
         ownerElem.addChild("Edit member details", new SwimmerEditing(fileHandler));
         //add owner children here
         UIElement treasurerElem = new UIElement("Treasurer", consoleRoot);
+        treasurerElem.addChild("Show expected revenue", new TreasurerShowRevenue());
+        treasurerElem.addChild("Show swimmers in debt", new TreasurerShowDebt());
+        treasurerElem.addChild("Edit membership fee", new TreasurerEditMembershipFee());
         //add treasurer children here
         UIElement coachElem = new UIElement("Coach", consoleRoot);
         //add coach children here
         UIElement memberElem = new UIElement("Member", consoleRoot);
-
+        memberElem.addChild("Show my debt and fee", new MemberShowDebtAndFee());
         console.run();
     }
 }

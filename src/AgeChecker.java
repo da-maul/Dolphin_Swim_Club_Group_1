@@ -1,10 +1,14 @@
 import java.time.LocalDate;
+import java.time.Period;
 
 public class AgeChecker {
 
-    public boolean checkAge(LocalDate birthday){
-        //this is the dumbest fucking function on earth
-        return  LocalDate.now().isAfter(birthday.plusYears(18));
+    public int getAge(LocalDate birthday, LocalDate date) {
+        return Period.between(birthday, date).getYears();
+    }
+
+    public boolean checkAge(LocalDate birthday) {
+        return getAge(birthday, LocalDate.now()) >= 18;
     }
 }
 //wario &
