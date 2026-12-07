@@ -1,4 +1,4 @@
-
+import java.util.Comparator;
 import java.util.ArrayList;
 
 public class Club {
@@ -33,6 +33,10 @@ public class Club {
     public void loadSwimmers(ArrayList<Swimmer> swimmers) {
         this.swimmers = new ArrayList<>(swimmers);
     }
+    public void loadSwimResults(ArrayList<SwimResult> swimResults) {
+        this.swimResults = new ArrayList<>(swimResults);
+    }
+
     //getters
     public ArrayList<Swimmer> getSwimmers() { return new ArrayList<>(swimmers);}
     public ArrayList<Coach> getCoaches() {return coaches;}
@@ -69,6 +73,11 @@ public class Club {
     public void loadMembershipFees(ArrayList<MembershipFee> fees) {
         this.customMembershipFees = new ArrayList<>(fees);
     }
+    public void updateSwimmerDisciplines() {
+        for (SwimResult result : swimResults) {
+            result.swimmer().addDiscipline(result.discipline());
+        }
+    }
     public ArrayList<Swimmer> getJuniorSwimmers() {
         ArrayList<Swimmer> juniorSwimmers = new ArrayList<>();
 
@@ -93,5 +102,23 @@ public class Club {
 
         return seniorSwimmers;
     }
+    public ArrayList<SwimResult> getSwimResultsByDiscipline(
+            int swimmerId, Discipline discipline) {
+
+        ArrayList<SwimResult> results = new ArrayList<>();
+
+        for (SwimResult result : swimResults) {
+            if (result.swimmer().getSwimmerId() == swimmerId
+                    && result.discipline() == discipline) {
+                results.add(result);
+            }
+        }
+
+        results.sort(Comparator.comparing(SwimResult::date));
+
+        return results;
+    }
+
+
 }
 //wario & Wa

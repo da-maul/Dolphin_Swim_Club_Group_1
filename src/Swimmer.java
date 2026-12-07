@@ -75,5 +75,10 @@ public class Swimmer {
         //this is very dumb and hacked together
         return swimmerId +": "+ name ;
     }
+    public void addDiscipline(Discipline discipline) {
+        if (!disciplines.contains(discipline)) {
+            disciplines.add(discipline);
+        }
+    }
 }
 //Wario &
