@@ -30,6 +30,7 @@ public class Initializer {
         //add coach children here
         UIElement memberElem = new UIElement("Member", consoleRoot);
         memberElem.addChild("Show my debt and fee", new MemberShowDebtAndFee());
+        memberElem.addChild("Edit my details", new SwimmerEditing(fileHandler));
         console.run();
     }
 }
