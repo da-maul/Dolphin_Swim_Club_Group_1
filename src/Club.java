@@ -8,6 +8,7 @@ public class Club {
     private ArrayList<SwimResult> swimResults;
     private ArrayList<MembershipFee> customMembershipFees;
     private int nextSwimmerId;
+    private AgeChecker ageChecker;
 
     public Club() {
         swimmers = new ArrayList<>();
@@ -16,6 +17,7 @@ public class Club {
         customMembershipFees = new ArrayList<>();
         //TODO have Club read data from CSV files when initializing the program
         nextSwimmerId = 1001;
+        ageChecker = new AgeChecker();
     }
 
     public void registerSwimmer(Swimmer swimmer) {
@@ -66,6 +68,30 @@ public class Club {
     }
     public void loadMembershipFees(ArrayList<MembershipFee> fees) {
         this.customMembershipFees = new ArrayList<>(fees);
+    }
+    public ArrayList<Swimmer> getJuniorSwimmers() {
+        ArrayList<Swimmer> juniorSwimmers = new ArrayList<>();
+
+        for (Swimmer swimmer : swimmers) {
+            if (swimmer.isCompetitive && swimmer.isActive
+                    && !ageChecker.checkAge(swimmer.birthDay)) {
+                juniorSwimmers.add(swimmer);
+            }
+        }
+
+        return juniorSwimmers;
+    }
+    public ArrayList<Swimmer> getSeniorSwimmers() {
+        ArrayList<Swimmer> seniorSwimmers = new ArrayList<>();
+
+        for (Swimmer swimmer : swimmers) {
+            if (swimmer.isCompetitive && swimmer.isActive
+                    && ageChecker.checkAge(swimmer.birthDay)) {
+                seniorSwimmers.add(swimmer);
+            }
+        }
+
+        return seniorSwimmers;
     }
 }
 //wario & Wa

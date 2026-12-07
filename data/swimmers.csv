@@ -1,2 +1,6 @@
 swimmerId,name,birthDay,isCompetitive,isActive,disciplines,unpaidDues,coach
 1001,August,1943-04-29,true,true,,0.0,
+1002,Karl,2010-07-07,true,true,,0.0,
+1003,Henrik,2014-10-12,true,true,,0.0,
+1004,birger,2017-09-10,true,true,,0.0,
+1005,Jens,2016-02-02,true,true,,0.0,

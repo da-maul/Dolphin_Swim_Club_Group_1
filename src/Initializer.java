@@ -25,6 +25,8 @@ public class Initializer {
         treasurerElem.addChild("Edit membership fee", new TreasurerEditMembershipFee());
         //add treasurer children here
         UIElement coachElem = new UIElement("Coach", consoleRoot);
+        coachElem.addChild("Show junior team", new CoachShowJuniorTeam());
+        coachElem.addChild("Show senior team", new CoachShowSeniorTeam());
         //add coach children here
         UIElement memberElem = new UIElement("Member", consoleRoot);
         memberElem.addChild("Show my debt and fee", new MemberShowDebtAndFee());
