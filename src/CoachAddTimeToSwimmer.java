@@ -20,7 +20,7 @@ public class CoachAddTimeToSwimmer implements Actable{
 
         //prompts user which event to add a time to (either new/old event)
         //probably should be its own method but IDC
-        boolean isCompetitive = readBoolean("Is this a training time or a competitive event? (yes/no)");
+        boolean isCompetitive = readBoolean("Is this a competitive event? (yes/no)");
         boolean newEvent = readBoolean("Adding times to new event? (yes/no)");
         Event eventToAdd;
         LocalDate dateToAdd;
