@@ -1,4 +1,7 @@
+import model.Swimmer;
 import org.junit.jupiter.api.Test;
+import service.MembershipFeeCalculator;
+
 import java.time.LocalDate;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
