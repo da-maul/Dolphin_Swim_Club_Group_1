@@ -33,6 +33,10 @@ public class Club {
     public void loadSwimmers(ArrayList<Swimmer> swimmers) {
         this.swimmers = new ArrayList<>(swimmers);
     }
+    public void loadSwimResults(ArrayList<SwimResult> swimResults) {
+        this.swimResults = new ArrayList<>(swimResults);
+    }
+
     //getters
     public ArrayList<Swimmer> getSwimmers() { return new ArrayList<>(swimmers);}
     public ArrayList<Coach> getCoaches() {return coaches;}
@@ -93,5 +97,7 @@ public class Club {
 
         return seniorSwimmers;
     }
+
+
 }
 //wario & Wa

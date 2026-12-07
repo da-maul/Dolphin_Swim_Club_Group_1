@@ -9,6 +9,8 @@ public class Initializer {
         Club clubDolphin = new Club();
         SwimmerCsvFileHandler fileHandler = new SwimmerCsvFileHandler();
         ArrayList<Swimmer> swimmers = fileHandler.loadSwimmers();
+        SwimResultCsvFileHandler resultFileHandler = new SwimResultCsvFileHandler();
+        clubDolphin.loadSwimResults(resultFileHandler.loadSwimResults(clubDolphin));
         clubDolphin.loadSwimmers(swimmers);
         MembershipFeeCsvFileHandler membershipFeeFileHandler = new MembershipFeeCsvFileHandler();
         clubDolphin.loadMembershipFees(membershipFeeFileHandler.loadMembershipFees());
