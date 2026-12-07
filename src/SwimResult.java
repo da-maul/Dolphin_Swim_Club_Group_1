@@ -6,10 +6,17 @@ import java.time.LocalDate;
 //a competition
 public record SwimResult(
         LocalDate date,
-        boolean isCompetitive, // could be replaced by an Enum
+        boolean isCompetitive,
+        Discipline discipline,
         Event event,
         Swimmer swimmer,
         int placement,
-        Duration time //TODO research this type more thoroughly
-) {}
+        double time
+) {
+
+    @Override
+    public String toString() {
+        return discipline.toString()+": "+swimmer.name+", ID:"+swimmer.getSwimmerId()+", "+event+": "+time+" place: "+placement;
+    }
+}
 //Wario &
