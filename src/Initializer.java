@@ -13,9 +13,16 @@ public class Initializer {
         ArrayList<Swimmer> swimmers = fileHandler.loadSwimmers();
         clubDolphin.loadSwimmers(swimmers);
         //load SwimResults from CSV files
+        clubDolphin.loadSwimmers(swimmers);
+
         SwimResultCsvFileHandler resultFileHandler = new SwimResultCsvFileHandler();
         clubDolphin.loadSwimResults(resultFileHandler.loadSwimResults(clubDolphin));
         //load MembershipFees from CSV files
+
+        clubDolphin.loadSwimResults(resultFileHandler.loadSwimResults(clubDolphin));
+        clubDolphin.updateSwimmerDisciplines();
+        fileHandler.saveSwimmers(clubDolphin.getSwimmers());
+
         MembershipFeeCsvFileHandler membershipFeeFileHandler = new MembershipFeeCsvFileHandler();
         clubDolphin.loadMembershipFees(membershipFeeFileHandler.loadMembershipFees());
         //initialize UI
@@ -47,6 +54,8 @@ public class Initializer {
 
         memberElem.addChild("Edit my details", new SwimmerEditing(fileHandler));
         //add swimmer children here ^
+        memberElem.addChild("Show my swim results", new MemberShowSwimResults());
+        memberElem.addChild("Show my best times", new MemberShowBestTimes());
         console.run();
     }
 }

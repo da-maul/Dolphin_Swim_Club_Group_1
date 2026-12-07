@@ -1,4 +1,4 @@
-
+import java.util.Comparator;
 import java.util.ArrayList;
 
 public class Club {
@@ -73,6 +73,11 @@ public class Club {
     public void loadMembershipFees(ArrayList<MembershipFee> fees) {
         this.customMembershipFees = new ArrayList<>(fees);
     }
+    public void updateSwimmerDisciplines() {
+        for (SwimResult result : swimResults) {
+            result.swimmer().addDiscipline(result.discipline());
+        }
+    }
     public ArrayList<Swimmer> getJuniorSwimmers() {
         ArrayList<Swimmer> juniorSwimmers = new ArrayList<>();
 
@@ -96,6 +101,22 @@ public class Club {
         }
 
         return seniorSwimmers;
+    }
+    public ArrayList<SwimResult> getSwimResultsByDiscipline(
+            int swimmerId, Discipline discipline) {
+
+        ArrayList<SwimResult> results = new ArrayList<>();
+
+        for (SwimResult result : swimResults) {
+            if (result.swimmer().getSwimmerId() == swimmerId
+                    && result.discipline() == discipline) {
+                results.add(result);
+            }
+        }
+
+        results.sort(Comparator.comparing(SwimResult::date));
+
+        return results;
     }
 
 
