@@ -6,7 +6,6 @@ import java.time.LocalDate;
 //a competition
 public record SwimResult(
         LocalDate date,
-        boolean isCompetitive,
         Discipline discipline,
         Event event,
         Swimmer swimmer,
